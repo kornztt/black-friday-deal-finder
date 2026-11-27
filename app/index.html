@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Scout — Black Friday 2026</title>
+<meta name="description" content="Real Black Friday and Cyber Monday deals, checked Nov 27, 2026, with an honest verdict on each one.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">BLACK FRIDAY &middot; CYBER MONDAY &middot; 2026</p>
+    <h1>Deal Scout</h1>
+    <p class="tagline">Real deals, checked by hand — and an honest verdict on whether each one is really a deal.</p>
+    <p class="stats" id="stats"></p>
+    <p class="checked-note" id="checked-note"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="controls" aria-label="Find a deal">
+    <label class="search-label" for="search">Search deals</label>
+    <input id="search" type="search" placeholder="Try &ldquo;airpods&rdquo;, &ldquo;tv&rdquo;, &ldquo;dyson&rdquo;&hellip;" autocomplete="off">
+    <div class="chip-row" id="cats" role="group" aria-label="Category"></div>
+    <div class="chip-row" id="stores" role="group" aria-label="Store"></div>
+    <div class="select-row">
+      <label>Sort by <select id="sort"></select></label>
+      <label>Discount <select id="minoff"></select></label>
+      <button type="button" id="clear">Clear all</button>
+    </div>
+    <p class="count" id="count"></p>
+  </section>
+
+  <section id="grid" class="grid" aria-label="Deals"></section>
+  <section id="detail" hidden aria-label="Deal detail"></section>
+</main>
+
+<footer class="wrap">
+  <p>Deal Scout is an independent finder. Prices were read from the store or a deals source that names the store, on the date shown on each deal — prices move, so the store page is the final word. Store names belong to their owners; links go to the store, never through an affiliate redirect.</p>
+  <p>How the verdict works: <strong>NEW LOW</strong> means a source reported an all-time low. <strong>STRONG PRICE</strong> is 40% or more off list. <strong>DECENT DEAL</strong> is 20–39% off. <strong>ROUTINE SALE</strong> is under 20% off — a real saving, but nothing to rush for.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
