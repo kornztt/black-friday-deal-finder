@@ -21,6 +21,7 @@ export function cardHtml(deal) {
     '<article class="card" data-id="' + deal.id + '">' +
     '<div class="card-top"><span class="store" style="--store:' + store.color + '">' + esc(store.name) + '</span>' +
     '<span class="cat">' + esc(deal.category) + '</span></div>' +
+    '<div class="thumb"><img src="thumbs/' + deal.id + '.svg" alt="" width="480" height="300" loading="lazy"></div>' +
     '<h3><a href="#/deal/' + deal.id + '">' + esc(deal.name) + '</a></h3>' +
     '<div class="price-row"><span class="sale">' + money(deal.sale) + '</span>' +
     '<span class="was">' + money(deal.was) + '</span>' +
@@ -56,6 +57,7 @@ export function detailHtml(deal, allDeals) {
     '<div class="card-top"><span class="store" style="--store:' + store.color + '">' + esc(store.name) + '</span>' +
     '<span class="cat">' + esc(deal.category) + '</span></div>' +
     '<h2>' + esc(deal.name) + '</h2>' +
+    '<div class="thumb big"><img src="thumbs/' + deal.id + '.svg" alt="" width="480" height="300"></div>' +
     '<div class="price-row big"><span class="sale">' + money(deal.sale) + '</span>' +
     '<span class="was">' + money(deal.was) + '</span>' +
     '<span class="off">-' + discountPct(deal) + '%</span></div>' +

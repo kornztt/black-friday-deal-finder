@@ -19,6 +19,9 @@ an honest "is it really a deal" verdict on every one.
   ROUTINE SALE.
 - `app/filters.js` — search, category / store / discount filters, sorting.
 - `app/render.js` — deal cards and the detail page.
+- `app/thumbs/` — one self-drawn SVG illustration per deal (flat vector
+  art made for this site, no photos or downloads), shown on each card and
+  on the detail page so a deal is not text-only.
 - `app/app.js` — wiring: controls, hash routes (`#/` and `#/deal/<id>`).
 - `app/index.html`, `app/styles.css` — the page shell and its styling.
   System fonts only, no network requests, works on desktop and phone.
