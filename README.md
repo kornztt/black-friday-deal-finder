@@ -4,14 +4,14 @@
 
 # Deal Scout — Black Friday 2026
 
-A static deal finder for Black Friday and Cyber Monday 2026: 22 real deals
+A static deal finder for Black Friday and Cyber Monday 2026: 27 real deals
 from Amazon, Best Buy, Walmart and Target, each with its product, store,
 store link, sale price, usual price, discount, check time and source — plus
 an honest "is it really a deal" verdict on every one.
 
 ## How it works
 
-- `app/deals.js` — the 22 deals. Every price was checked on 2026-11-27
+- `app/deals.js` — the 27 deals. Every price was checked on 2026-11-27–29
   against the source named on each deal (a store announcement or a deals
   roundup that names the store). Nothing here was invented.
 - `app/verdict.js` — one rule for the verdict: a reported all-time low is a

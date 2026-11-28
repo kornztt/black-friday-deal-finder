@@ -128,13 +128,30 @@ main { padding: 22px 0 10px; }
 }
 .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .thumb.big {
-  margin: 16px 0 0;
-  height: auto;
-  max-width: 520px;
+  margin: 0;
+  height: 330px;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 10px;
 }
-.thumb.big img { height: auto; object-fit: contain; }
+/* Zoom the drawing inside the detail image so the product fills the
+   frame instead of sitting small in a pale field (card thumbs keep the
+   unzoomed art). The drawings are centred, so a 1.35x zoom keeps every
+   product whole. */
+.thumb.big img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.35); }
+
+/* Detail page: two columns — product + price on the left, verdict + facts
+   on the right — so the wide card has no empty half. */
+.detail-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 28px;
+  align-items: start;
+  margin-top: 16px;
+}
+.detail-media .price-row { margin-top: 14px; }
+.detail-info .verdict { margin-top: 0; }
+.detail-info .facts { grid-template-columns: 1fr; }
 .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .store {
   background: var(--store, #333);
@@ -224,8 +241,14 @@ main { padding: 22px 0 10px; }
   padding: 12px 16px;
   margin-top: 16px;
 }
-.compare h3 { font-size: 16px; margin: 0 0 4px; }
+.compare h3 { font-size: 16px; margin: 0 0 8px; }
 .compare p { margin: 0; font-size: 14.5px; }
+.compare table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.compare th, .compare td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #cfe3f7; }
+.compare th { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+.compare tr.here td { font-weight: 700; background: #fff; }
+.compare .cmp-note { color: var(--muted); font-size: 13px; }
+.compare .cmp-foot { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
 
 footer { padding: 22px 0 34px; font-size: 13px; color: var(--muted); }
 footer p { margin: 6px 0; }
@@ -241,5 +264,6 @@ footer p { margin: 6px 0; }
   .tagline { font-size: 15px; }
   .facts { grid-template-columns: 1fr; }
   .detail { padding: 18px; }
+  .detail-cols { grid-template-columns: 1fr; }
   .price-row.big .sale { font-size: 34px; }
 }

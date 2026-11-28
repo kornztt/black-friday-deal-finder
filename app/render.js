@@ -30,7 +30,7 @@ export function cardHtml(deal) {
     '<p class="verdict verdict-' + v.tone + '"><strong>' + v.label + '</strong> — ' + esc(v.blurb) + '</p>' +
     '<p class="evidence">' + esc(deal.note) + '</p>' +
     '<div class="card-foot"><a class="go" href="' + deal.link + '" target="_blank" rel="noopener">View at ' + esc(store.name) + ' &nearr;</a>' +
-    '<span class="checked">Checked ' + CHECKED_ON + '</span></div>' +
+    '<span class="checked">Checked ' + (deal.checked || CHECKED_ON) + '</span></div>' +
     '</article>'
   );
 }
@@ -46,22 +46,49 @@ export function detailHtml(deal, allDeals) {
   const v = verdictFor(deal);
   const store = STORES[deal.store];
   const others = allDeals.filter((d) => d.id !== deal.id && d.name === deal.name);
-  const compareBlock = deal.compare
-    ? '<section class="compare"><h3>Same product, other stores</h3><p>' + esc(deal.compare) + '</p></section>'
-    : (others.length
-      ? '<section class="compare"><h3>Same product, other stores</h3><p>Also listed at ' + others.map((o) => esc(STORES[o.store].name) + ' for ' + money(o.sale)).join(', ') + '.</p></section>'
-      : '');
+  const rows = [];
+  rows.push(
+    '<tr class="here"><td>' + esc(store.name) + '</td><td>' + money(deal.sale) + '</td><td>This deal</td></tr>',
+  );
+  const cmp = Array.isArray(deal.compare) ? deal.compare : [];
+  for (const c of cmp) {
+    const diff = c.price - deal.sale;
+    const tag = diff === 0 ? 'Same price'
+      : diff < 0 ? money(-diff) + ' less' : money(diff) + ' more';
+    rows.push(
+      '<tr><td>' + esc(STORES[c.store].name) + '</td><td>' + money(c.price) +
+      (c.note ? ' <span class="cmp-note">(' + esc(c.note) + ')</span>' : '') + '</td><td>' + tag + '</td></tr>',
+    );
+  }
+  for (const o of others) {
+    const diff = o.sale - deal.sale;
+    const tag = diff === 0 ? 'Same price'
+      : diff < 0 ? money(-diff) + ' less' : money(diff) + ' more';
+    rows.push(
+      '<tr><td>' + esc(STORES[o.store].name) + '</td><td>' + money(o.sale) + '</td><td>' + tag + '</td></tr>',
+    );
+  }
+  const compareBlock = rows.length > 1
+    ? '<section class="compare"><h3>Same product, other stores</h3>' +
+      '<table><thead><tr><th>Store</th><th>Price</th><th>Compared with this deal</th></tr></thead>' +
+      '<tbody>' + rows.join('') + '</tbody></table>' +
+      '<p class="cmp-foot">Other-store prices as reported Nov 23–28, 2026; the store page is the final word.</p></section>'
+    : '';
   return (
     '<p class="back"><a href="#/">&larr; All deals</a></p>' +
     '<article class="detail">' +
     '<div class="card-top"><span class="store" style="--store:' + store.color + '">' + esc(store.name) + '</span>' +
     '<span class="cat">' + esc(deal.category) + '</span></div>' +
     '<h2>' + esc(deal.name) + '</h2>' +
+    '<div class="detail-cols">' +
+    '<div class="detail-media">' +
     '<div class="thumb big"><img src="thumbs/' + deal.id + '.svg" alt="" width="480" height="300"></div>' +
     '<div class="price-row big"><span class="sale">' + money(deal.sale) + '</span>' +
     '<span class="was">' + money(deal.was) + '</span>' +
     '<span class="off">-' + discountPct(deal) + '%</span></div>' +
     '<p class="save">You save ' + money(dollarsSaved(deal)) + ' off the usual price.</p>' +
+    '</div>' +
+    '<div class="detail-info">' +
     '<p class="verdict verdict-' + v.tone + '"><strong>' + v.label + '</strong> — ' + esc(v.blurb) + '</p>' +
     '<p class="evidence">' + esc(deal.note) + '</p>' +
     '<dl class="facts">' +
@@ -69,12 +96,14 @@ export function detailHtml(deal, allDeals) {
     '<div><dt>Sale price</dt><dd>' + money(deal.sale) + '</dd></div>' +
     '<div><dt>Usual price</dt><dd>' + money(deal.was) + '</dd></div>' +
     '<div><dt>Discount</dt><dd>' + discountPct(deal) + '% off (' + money(dollarsSaved(deal)) + ' saved)</dd></div>' +
-    '<div><dt>Price checked</dt><dd>' + CHECKED_ON + '</dd></div>' +
+    '<div><dt>Price checked</dt><dd>' + (deal.checked || CHECKED_ON) + '</dd></div>' +
     '<div><dt>Source</dt><dd>' + esc(deal.source) + ', ' + esc(deal.sourceDate) + '</dd></div>' +
     '</dl>' +
     '<p><a class="go big" href="' + deal.link + '" target="_blank" rel="noopener">View at ' + esc(store.name) + ' &nearr;</a></p>' +
     '<p class="fine">Prices move during Black Friday week — the store page is the final word. ' +
     'This finder lists only prices a named source showed on the date above.</p>' +
+    '</div>' +
+    '</div>' +
     compareBlock +
     '</article>'
   );

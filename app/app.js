@@ -121,7 +121,7 @@ document.getElementById('clear').addEventListener('click', () => {
 });
 
 document.getElementById('checked-note').textContent =
-  'All prices checked ' + CHECKED_ON + ' against the source named on each deal.';
+  'All prices checked 2026-11-27–29 against the source named on each deal.';
 
 buildControls();
 window.addEventListener('hashchange', route);

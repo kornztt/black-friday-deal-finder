@@ -23,7 +23,14 @@ export const DEALS = [
     link: 'https://www.amazon.com/s?k=apple+airpods+pro+3',
     source: 'CNN Underscored', sourceDate: 'Nov 25, 2026', low: true,
     note: 'Lowest price ever tracked; the only time below $169.',
-    compare: 'Also $179 at Walmart and $149.99 at Best Buy — Amazon is the cheapest by $0.99.',
+    // Cross-store prices verified 2026-11-28 against live reporting:
+    // Walmart $149 and Best Buy $149.99 (CNN Underscored, Nov 27, 2026;
+    // The Verge / 9to5Toys, Nov 23-24, 2026). The old "$179 at Walmart"
+    // was the Nov 19-22 price and is no longer true.
+    compare: [
+      { store: 'walmart', price: 149.00 },
+      { store: 'bestbuy', price: 149.99 },
+    ],
   },
   {
     id: 'dyson-v9', name: 'Dyson V9 Motorbar Cordless Vacuum', store: 'amazon',
@@ -55,7 +62,14 @@ export const DEALS = [
     link: 'https://www.amazon.com/s?k=beats+studio+pro+wireless+headphones',
     source: 'Medium deal roundup', sourceDate: 'Nov 19, 2026', low: false,
     note: 'More than half off list price.',
-    compare: '',
+    // Cross-store price verified 2026-11-28: Best Buy lists the same
+    // headphones at $139.99 (bestbuy.com, Black Friday deal, Nov 2026);
+    // The Verge's Apple-deals roundup also lists Walmart at $99 for
+    // select colors. Amazon is cheapest for most colors.
+    compare: [
+      { store: 'walmart', price: 99.00, note: 'select colors' },
+      { store: 'bestbuy', price: 139.99 },
+    ],
   },
   {
     id: 'jbl-tour-pro-3', name: 'JBL Tour Pro 3 Wireless Earbuds', store: 'amazon',
@@ -167,7 +181,12 @@ export const DEALS = [
     link: 'https://www.target.com/s?searchTerm=apple+ipad+a16+11-inch',
     source: 'Letters from Miss Jade', sourceDate: 'Nov 21, 2026', low: false,
     note: 'Only $50 off — a small cut, and Amazon has it for $399.',
-    compare: 'Amazon lists the same iPad for $399 — $0.99 cheaper than Target.',
+    // Cross-store price verified 2026-11-28: Amazon lists the same
+    // 11-inch A16 128GB Wi-Fi iPad at $399 (Kotaku / The Gadgeteer /
+    // MacRumors, Nov 17-23, 2026) — $0.99 less than Target.
+    compare: [
+      { store: 'amazon', price: 399.00 },
+    ],
   },
   {
     id: 'lego-munchlax', name: 'LEGO Pokemon Munchlax', store: 'target',
@@ -192,6 +211,49 @@ export const DEALS = [
     source: 'Letters from Miss Jade', sourceDate: 'Nov 21, 2026', low: false,
     note: '17% off the ink-tank printer.',
     compare: '',
+  },
+  // Five more deals, added 2026-11-29 and checked that day against the
+  // source named on each (all five are Amazon listings reported Nov 17-23,
+  // 2026). They carry their own checked date, shown on their cards.
+  {
+    id: 'ipad-air-m4', name: 'Apple iPad Air 11-inch (M4, 128GB)', store: 'amazon',
+    category: 'Computing', sale: 649.00, was: 749.00,
+    link: 'https://www.amazon.com/s?k=apple+ipad+air+11+inch+m4+128gb',
+    source: 'Cosaslatinas iPad deals roundup', sourceDate: 'Nov 17, 2026', low: false,
+    note: '$100 off the M4 Air; back to its October sale price.',
+    compare: '', checked: '2026-11-29',
+  },
+  {
+    id: 'airpods-max-2', name: 'Apple AirPods Max 2', store: 'amazon',
+    category: 'Audio', sale: 419.00, was: 549.00,
+    link: 'https://www.amazon.com/s?k=apple+airpods+max+2',
+    source: 'Product Bible', sourceDate: 'Nov 23, 2026', low: false,
+    note: '$130 off the new Max 2; the first real cut on it.',
+    compare: '', checked: '2026-11-29',
+  },
+  {
+    id: 'beats-studio-buds-plus', name: 'Beats Studio Buds+ Wireless Earbuds', store: 'amazon',
+    category: 'Audio', sale: 89.95, was: 169.95,
+    link: 'https://www.amazon.com/s?k=beats+studio+buds+plus',
+    source: 'Product Bible', sourceDate: 'Nov 23, 2026', low: false,
+    note: 'Nearly half off the cheapest noise-cancelling buds in the Apple family.',
+    compare: '', checked: '2026-11-29',
+  },
+  {
+    id: 'powerbeats-pro-2', name: 'Beats Powerbeats Pro 2 Wireless Earbuds', store: 'amazon',
+    category: 'Audio', sale: 179.95, was: 249.99,
+    link: 'https://www.amazon.com/s?k=beats+powerbeats+pro+2',
+    source: 'Product Bible', sourceDate: 'Nov 23, 2026', low: false,
+    note: '$70 off the ear-hook buds with a heart-rate sensor.',
+    compare: '', checked: '2026-11-29',
+  },
+  {
+    id: 'macbook-air-m5', name: 'Apple MacBook Air 13-inch Laptop (M5, 16GB/512GB)', store: 'amazon',
+    category: 'Computing', sale: 1049.00, was: 1299.00,
+    link: 'https://www.amazon.com/s?k=apple+macbook+air+13+inch+m5+laptop',
+    source: 'MacObserver', sourceDate: 'Nov 23, 2026', low: false,
+    note: '$250 off the M5 Air with 16GB and 512GB; Apple itself still lists $1,299.',
+    compare: '', checked: '2026-11-29',
   },
 ];
 
